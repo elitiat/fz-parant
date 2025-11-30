@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="fz-data" />
+        <module name="fz-service" />
+        <module name="fz-admin" />
+        <module name="fz-core" />
+        <module name="fz-common" />
+        <module name="fz-user" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="fz-admin" options="-parameters" />
+      <module name="fz-common" options="-parameters" />
+      <module name="fz-core" options="-parameters" />
+      <module name="fz-data" options="-parameters" />
+      <module name="fz-parent" options="" />
+      <module name="fz-service" options="-parameters" />
+      <module name="fz-user" options="-parameters" />
+    </option>
+  </component>
+</project>

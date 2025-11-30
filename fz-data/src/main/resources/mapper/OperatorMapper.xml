@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.fatezeus.data.mapper.OperatorMapper">
+
+    <resultMap id="BaseResultMap" type="com.fatezeus.data.po.OperatorPO">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="class_type" property="classType"/>
+        <result column="rarity" property="rarity"/>
+    </resultMap>
+
+    <select id="selectOperatorListByCriteria" resultMap="BaseResultMap">
+        SELECT *
+        FROM t_operator
+        <where>
+            <if test="classType != null and classType != 0">
+                AND class_type = #{classType}
+            </if>
+            <if test="rarity != null and rarity != 0">
+                AND rarity = #{rarity}
+            </if>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+    <update id="updateOperatorSelective">
+        UPDATE t_operator
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="baseAtk != null">base_atk = #{baseAtk},</if>
+
+        </set>
+        WHERE id = #{id}
+    </update>
+
+</mapper>
